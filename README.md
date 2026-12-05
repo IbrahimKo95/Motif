@@ -65,20 +65,12 @@ pur (`.mjs`), testables avec Node seul :
 
 ```mermaid
 flowchart LR
-    subgraph APP["Interface · React 18"]
-        V["Vues : kits, couleurs, typo, forme, familles"] <--> S[("store.ts, persisté en localStorage")]
-        P["preview.ts : aperçus isolés"]
-    end
-    subgraph LIB["JavaScript pur, testé avec Node"]
-        D["Catalogue : 29 familles, 16 kits, thèmes, typos"]
-        E["Moteur : contraste, jetons, cohérence"]
-        X["Export"]
-    end
-    D --> P
+    S[("Mon style · store.ts, localStorage")] --> E["Moteur · contraste, jetons, cohérence"]
+    D["Catalogue · 29 familles, 16 kits, thèmes, typos"] --> P["Aperçus isolés · preview.ts"]
+    D --> X["Export · export.mjs"]
     E --> P
-    S --> E
-    S --> X
-    D --> X
+    E --> X
+    P --> V["Interface React"]
     X --> O["DESIGN.md, avec tokens.css et components.css en annexe"]
 ```
 
